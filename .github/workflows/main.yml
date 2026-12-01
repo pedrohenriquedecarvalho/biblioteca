@@ -1,10 +1,17 @@
+
 name: CI - Biblioteca CloudTech
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+      - develop
 
 jobs:
   build-test:
@@ -24,10 +31,10 @@ jobs:
       - name: Executar testes
         run: mvn -B clean test
 
-      - name: Gerar o pacote (jar)
+      - name: Gerar pacote JAR
         run: mvn -B package -DskipTests
 
-      - name: Guardar o jar como artefato
+      - name: Guardar JAR como artefato
         uses: actions/upload-artifact@v5
         with:
           name: biblioteca-jar
