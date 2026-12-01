@@ -1,44 +1,79 @@
-# Biblioteca CloudTech Solutions — API REST
+# Biblioteca CloudTech Solutions
 
-API REST em **Java 21 + Spring Boot** para gerenciar o acervo de livros de uma biblioteca (consultar, cadastrar e alterar livros). Faz parte da Situação de Aprendizagem de Backend, DevOps e Computação em Nuvem (SENAI Campinas).
+API REST para gerenciamento de livros, desenvolvida com Java 21 e Spring Boot.
 
-Os dados ficam em memória; a aplicação inicia com 2 livros de exemplo.
+## Tecnologias utilizadas
+- Java 21
+- Spring Boot
+- Maven
+- JUnit 5
+- MockMvc
+- Docker
+- GitHub Actions
+- Railway
 
-## Tecnologias
-Java 21 · Spring Boot 4.1.2 · Maven · JUnit 5 + MockMvc · GitHub Actions (CI) · Docker · Railway (deploy)
+## Funcionalidades
+- Listar livros
+- Consultar livro por ID
+- Cadastrar livros
+- Alterar informações de livros
+- Consultar documentação dos endpoints
 
-## Como executar localmente
+## Endpoints
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/` | Página inicial |
+| GET | `/livros` | Listar livros |
+| GET | `/livros/{id}` | Buscar livro por ID |
+| POST | `/livros/cadastrar` | Cadastrar livro |
+| PUT | `/livros/alterar/{id}` | Alterar livro |
+| GET | `/documentacao` | Documentação da API |
+
+## Executar localmente
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/pedrohenriquedecarvalho/biblioteca.git
+```
+
+Entre na pasta:
+
+```bash
+cd biblioteca
+```
+
+Execute a aplicação:
+
 ```bash
 ./mvnw spring-boot:run
 ```
-A API sobe em `http://localhost:8080` (ou na porta da variável `PORT`).
 
-## Testes automatizados
+No Windows, se necessário:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+A aplicação estará disponível em:
+
+http://localhost:8080
+
+## Executar testes
+
 ```bash
 ./mvnw test
 ```
-São 7 testes (JUnit 5 + MockMvc): página inicial, listagem, cadastro (201), consulta por ID, atualização, livro inexistente (404) e documentação.
 
-## Docker
-```bash
-docker build -t biblioteca .
-docker run -p 8080:8080 biblioteca
-```
+## Deploy
 
-## Modelo Livro
-`id` · `titulo` · `autor` · `editora` · `ano` · `categoria` · `status` (Disponível ou Emprestado)
+A aplicação está hospedada na Railway:
 
-## Endpoints
-| Método | Endpoint | Funcionalidade | Resposta |
-|---|---|---|---|
-| GET | `/` | Mensagem de boas-vindas | 200 |
-| GET | `/livros` | Lista todos os livros | 200 |
-| GET | `/livros/{id}` | Consulta um livro pelo ID | 200 / 404 |
-| POST | `/livros/cadastrar` | Cadastra um novo livro | 201 |
-| PUT | `/livros/alterar/{id}` | Atualiza as informações de um livro | 200 / 404 |
-| GET | `/documentacao` | Lista os endpoints da aplicação | 200 |
+https://biblioteca-production-ed52f301.up.railway.app
 
-## Fluxo DevOps
-Git/GitHub → GitHub Actions (checkout, Java 21, Maven, build, testes, jar) → Docker → Railway
+## Testes
 
-O pipeline está em `.github/workflows/main.yml`.
+Os endpoints podem ser testados utilizando o Thunder Client no Visual Studio Code.
+
+Os testes automatizados utilizam JUnit 5 e MockMvc.
