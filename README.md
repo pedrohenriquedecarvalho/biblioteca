@@ -77,3 +77,5 @@ https://biblioteca-production-ed52f301.up.railway.app
 Os endpoints podem ser testados utilizando o Thunder Client no Visual Studio Code.
 
 Os testes automatizados utilizam JUnit 5 e MockMvc.
+## CI/CD
+A aplicacao utiliza GitHub Actions para testes automatizados e Railway para deploy automatico apos a aprovacao da CI.
