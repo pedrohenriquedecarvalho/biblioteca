@@ -1,10 +1,10 @@
 package com.cloudtech.biblioteca.Controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HomeController {
@@ -21,4 +21,9 @@ public class HomeController {
             "/", "/livros", "/livros/cadastrar",
             "/livros/alterar/{id}", "/livros/{id}", "/documentacao"));
     }
+
+    @GetMapping("/status")
+public java.util.Map<String, String> status() {
+    return java.util.Map.of("status", "online");
+}
 }
