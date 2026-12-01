@@ -1,4 +1,3 @@
-
 name: CI - Biblioteca CloudTech
 
 on:
@@ -18,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar o código
+      - name: Baixar o codigo
         uses: actions/checkout@v5
 
       - name: Configurar Java 21
